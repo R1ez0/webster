@@ -7,7 +7,7 @@
 
 ## Ссылки
 
-- Сайт (GitHub Pages): https://USERNAME.github.io/webster/
+- Сайт (GitHub Pages): https://r1ez0.github.io/webster/
 - API (Render): https://webster-api.onrender.com/api/courses
 
 ## Структура проекта
@@ -72,6 +72,6 @@ npm start
 
 - **Клиент** — GitHub Pages: Settings → Pages → Branch `main`, папка `/docs`.
 - **Сервер** — Render (Web Service): Root Directory `server`, Build Command `npm install`, Start Command `npm start`.
-  Переменные окружения: `API_KEY` и `CORS_ORIGIN=https://USERNAME.github.io`.
+  Переменные окружения: `API_KEY` и `CORS_ORIGIN=https://r1ez0.github.io`.
 
 На бесплатном тарифе Render сервер засыпает, если к нему долго не обращались. Первый запрос может идти до минуты, пока на сайте крутится лоадер.
