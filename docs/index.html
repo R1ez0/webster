@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webster — курсы веб-разработки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#home" class="logo"><span class="logo__mark">W</span>Webster</a>
+            <nav class="nav" id="nav">
+                <a href="#home" class="nav__link nav__link--active">Главная</a>
+                <a href="#courses" class="nav__link">Курсы</a>
+                <a href="#contacts" class="nav__link">Контакты</a>
+                <button class="btn btn--primary nav__login" type="button" data-open-login>Войти</button>
+            </nav>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero__inner">
+                <div class="hero__text">
+                    <h1>Освой веб-разработку с нуля за 3 месяца</h1>
+                    <p>Практические курсы по HTML, CSS и JavaScript. Собирай портфолио, пока учишься, и получай поддержку наставников.</p>
+                    <div class="hero__actions">
+                        <a href="#courses" class="btn btn--primary">Выбрать курс</a>
+                        <a href="#contacts" class="btn btn--secondary">Оставить заявку</a>
+                    </div>
+                </div>
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="code-card">
+                        <div class="code-card__dots"><i></i><i></i><i></i></div>
+<pre><span class="t-gray">&lt;main&gt;</span>
+  <span class="t-green">&lt;h1&gt;</span>Привет, веб!<span class="t-green">&lt;/h1&gt;</span>
+  <span class="t-green">&lt;p&gt;</span>Первая страница.<span class="t-green">&lt;/p&gt;</span>
+  <span class="t-orange">&lt;button&gt;</span>Начать<span class="t-orange">&lt;/button&gt;</span>
+<span class="t-gray">&lt;/main&gt;</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses" id="courses">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Популярные курсы</h2>
+                    <span class="section-head__count" id="coursesCount"></span>
+                </div>
+                <div class="loader" id="coursesLoader">
+                    <div class="spinner"></div>
+                    <p>Загружаем курсы с сервера…</p>
+                </div>
+                <div class="error-box" id="coursesError" hidden>
+                    <p id="coursesErrorText">Не удалось загрузить курсы.</p>
+                    <button class="btn btn--secondary" type="button" id="retryBtn">Попробовать снова</button>
+                </div>
+                <div class="courses__grid" id="coursesGrid"></div>
+            </div>
+        </section>
+
+        <section class="contacts" id="contacts">
+            <div class="container contacts__inner">
+                <div class="contacts__info">
+                    <h2>Свяжитесь с нами</h2>
+                    <p>Расскажите о своей цели: подберём курс и ответим в течение рабочего дня.</p>
+                    <ul class="contacts__list">
+                        <li><b>hello@webster.ru</b><span>Почта</span></li>
+                        <li><b>+7 495 000-00-00</b><span>Телефон</span></li>
+                        <li><b>Пн–Пт, 10:00–19:00</b><span>Время ответа</span></li>
+                    </ul>
+                </div>
+                <div class="form-card" id="formCard">
+                    <form class="form" id="applyForm" novalidate>
+                        <h3>Заявка на курс</h3>
+                        <div class="field">
+                            <label for="name">Имя</label>
+                            <input id="name" name="name" type="text" placeholder="Анна Петрова">
+                            <small class="field__error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="anna@mail.ru">
+                            <small class="field__error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="course">Курс</label>
+                            <select id="course" name="course">
+                                <option value="">Курсы загружаются…</option>
+                            </select>
+                            <small class="field__error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" name="message" rows="3" placeholder="Что хотите изучить?"></textarea>
+                        </div>
+                        <label class="check">
+                            <input type="checkbox" id="agree">
+                            <span>Согласна на обработку данных</span>
+                        </label>
+                        <small class="field__error" id="agreeError"></small>
+                        <button class="btn btn--primary btn--block" type="submit" id="submitBtn">Отправить заявку</button>
+                    </form>
+                    <div class="success" id="successBox" hidden>
+                        <div class="success__icon">✓</div>
+                        <h3>Заявка отправлена</h3>
+                        <p id="successText"></p>
+                        <button class="btn btn--secondary" type="button" id="againBtn">Отправить ещё одну</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div>
+                <a href="#home" class="logo logo--light"><span class="logo__mark">W</span>Webster</a>
+                <p class="footer__text">Учебный портал по веб-разработке</p>
+            </div>
+            <div class="footer__col">
+                <b>Курсы</b>
+                <a href="#courses">HTML и CSS</a>
+                <a href="#courses">JavaScript</a>
+                <a href="#courses">UX/UI в Figma</a>
+            </div>
+            <div class="footer__col">
+                <b>Контакты</b>
+                <span>hello@webster.ru</span>
+                <span>+7 495 000-00-00</span>
+            </div>
+        </div>
+        <div class="container footer__copy">© 2026 Webster. Все права защищены.</div>
+    </footer>
+
+    <div class="modal" id="loginModal" hidden>
+        <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <button class="modal__close" type="button" data-close-login aria-label="Закрыть">×</button>
+            <h3 id="loginTitle">Вход в аккаунт</h3>
+            <div class="field">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="anna@mail.ru">
+            </div>
+            <div class="field">
+                <label for="loginPass">Пароль</label>
+                <input id="loginPass" type="password" placeholder="••••••••">
+            </div>
+            <button class="btn btn--primary btn--block" type="button" id="loginBtn">Войти</button>
+        </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
